@@ -1,0 +1,7 @@
+#!/usr/bin/python3 -I
+# SPDX-FileCopyrightText: 2026 Oliver M. Kittlitz
+# SPDX-License-Identifier: AGPL-3.0-only
+import sys
+sys.path.insert(0, "/usr/local/lib/minorwarden")
+from minorwarden.cli import main
+sys.exit(main())

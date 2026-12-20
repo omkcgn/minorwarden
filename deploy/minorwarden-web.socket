@@ -1,0 +1,11 @@
+[Unit]
+Description=Minorwarden web interface (web server only)
+
+[Socket]
+ListenStream=/run/minorwarden-web.sock
+SocketUser=www-data
+SocketMode=0600
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

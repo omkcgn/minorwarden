@@ -1,0 +1,8 @@
+[Unit]
+Description=Start the Minorwarden sync on changes
+
+[Path]
+PathChanged=/var/lib/minorwarden/sync.trigger
+
+[Install]
+WantedBy=multi-user.target

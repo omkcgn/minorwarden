@@ -1,0 +1,13 @@
+[Unit]
+Description=Minorwarden sync of the Postfix and Dovecot tables
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/minorwarden-sync
+TimeoutStartSec=120
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/etc/postfix /etc/dovecot /var/lib/minorwarden /var/spool/postfix /var/lib/postfix
+RuntimeDirectory=minorwarden-sync
+RuntimeDirectoryPreserve=yes

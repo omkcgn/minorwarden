@@ -1,0 +1,9 @@
+[Unit]
+Description=Periodic Minorwarden sync
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=10min
+
+[Install]
+WantedBy=timers.target

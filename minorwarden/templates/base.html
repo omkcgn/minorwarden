@@ -1,0 +1,5 @@
+<!doctype html><html lang="{{ language() }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Minorwarden{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><a class="logo" href="/">Minorwarden</a>{% if actor %}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">{{ _('Sign out') }}</button></form>{% endif %}</header>
+{% if actor %}<nav>{% for e, t in [('dashboard',_('Overview')),('incoming',_('Incoming')),('outgoing',_('Outgoing')),('contacts_home',_('Contacts')),('blocklist',_('Block list')),('settings',_('Settings')),('log_view',_('Log'))] %}<a href="{{ url_for(e) }}"{% if request.endpoint == e %} class="on"{% endif %}>{{ t }}</a>{% endfor %}</nav>{% endif %}
+<main>{% if ok %}<p class="good">{{ _('Saved.') }}</p>{% endif %}{% block main %}{% endblock %}</main><footer>Minorwarden {{ version }} · AGPL-3.0{% if source_url %} · <a href="{{ source_url }}" rel="noreferrer">{{ _('Source code') }}</a>{% endif %}</footer></body></html>

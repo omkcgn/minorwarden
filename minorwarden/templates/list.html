@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block main %}<h1>{{ title }}</h1>{% for m in rows %}<a class="card block" href="{{ url_for('message', mid=m.id) }}"><b>{{ m.subject or _('(no subject)') }}</b>
+<span>{{ m.from_addr or m.env_sender or _('(unknown)') }} → {{ m.r }}</span><small>{{ m.label or m.username }} · {{ m.created_at|when }} · {{ _('Expires') }} {{ m.expires_at|when }}</small></a>{% else %}<p>{{ _('No waiting messages.') }}</p>{% endfor %}{% endblock %}

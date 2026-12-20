@@ -1,0 +1,30 @@
+[Unit]
+Description=Minorwarden web interface
+Requires=minorwarden-web.socket
+After=network.target
+
+[Service]
+User=minorwarden
+Group=minorwarden
+WorkingDirectory=/usr/local/lib/minorwarden
+ExecStart=/usr/bin/gunicorn --workers 2 --timeout 60 "minorwarden.web:create_app()"
+Restart=on-failure
+RestartSec=5
+ReadWritePaths=/var/lib/minorwarden
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

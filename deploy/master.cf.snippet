@@ -1,0 +1,3 @@
+# Minorwarden: only protected accounts are routed here
+minorwarden-out unix - n n - 10 pipe flags= null_sender= user=minorwarden argv=/usr/local/lib/minorwarden/minorwarden-filter out s=${sender} u=${sasl_username} q=${queue_id} r=${recipient} o=${original_recipient}
+minorwarden-in unix - n n - 10 pipe flags= null_sender= user=minorwarden argv=/usr/local/lib/minorwarden/minorwarden-filter in s=${sender} u=${sasl_username} q=${queue_id} c=${client_address} h=${client_helo} n=${client_hostname} r=${recipient}

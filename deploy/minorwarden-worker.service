@@ -1,0 +1,29 @@
+[Unit]
+Description=Minorwarden background service (deadlines, notifications)
+After=network.target postfix.service dovecot.service
+
+[Service]
+User=minorwarden
+Group=minorwarden
+WorkingDirectory=/usr/local/lib/minorwarden
+ExecStart=/usr/bin/python3 -m minorwarden.worker
+Restart=always
+RestartSec=10
+ReadWritePaths=/var/lib/minorwarden
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

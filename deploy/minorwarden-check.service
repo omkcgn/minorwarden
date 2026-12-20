@@ -1,0 +1,6 @@
+[Unit]
+Description=Minorwarden self-check (fails if there are problems)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/minorwarden status --check

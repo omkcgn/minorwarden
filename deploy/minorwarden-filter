@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Oliver M. Kittlitz
+# SPDX-License-Identifier: AGPL-3.0-only
+# Any failure yields 75 (try again later): nothing is delivered unchecked or discarded.
+/usr/bin/python3 -I -c 'import sys; sys.path.insert(0, "/usr/local/lib/minorwarden"); from minorwarden.filter import main; sys.exit(main())' "$@" || exit 75
